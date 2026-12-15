@@ -1,0 +1,41 @@
+{
+ "meta": {
+  "name": "Demo Veri Merkezi (sentetik veri)",
+  "location": "Örnek konum",
+  "type": "colocation",
+  "period": "Ocak–Şubat 2026 (59 gün, saatlik)",
+  "source": "examples/demo_facility.csv",
+  "records": 1416,
+  "generated_at": "2026-12-15 15:01 UTC"
+ },
+ "kpi": {
+  "pue": 1.461,
+  "pue_monthly_min": 1.451,
+  "pue_monthly_max": 1.469,
+  "wue_l_per_kwh": 1.999,
+  "ref": 0.329,
+  "erf": 0.04,
+  "utilization": 0.478,
+  "completeness": 1.0,
+  "energy_it_kwh": 608877.6,
+  "energy_facility_kwh": 889433.5,
+  "peak_it_kw": 564.0,
+  "mean_it_kw": 430.2,
+  "installed_it_kw": 900.0
+ },
+ "monthly": [
+  {
+   "month": "2026-01",
+   "pue": 1.469,
+   "e_it_kwh": 319597.9,
+   "e_fac_kwh": 469616.4
+  },
+  {
+   "month": "2026-02",
+   "pue": 1.451,
+   "e_it_kwh": 289279.7,
+   "e_fac_kwh": 419817.1
+  }
+ ],
+ "warnings": []
+}

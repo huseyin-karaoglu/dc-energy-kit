@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dc-energy-kit"
+version = "0.1.0"
+description = "Data centre energy metrics (PUE, WUE, REF, ERF) and auditable EED-style reports from meter CSV"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Hüseyin Karaoğlu" }]
+keywords = ["data-center", "data-centre", "pue", "wue", "energy-efficiency", "eed", "dcim"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: System :: Monitoring",
+]
+
+[project.urls]
+Homepage = "https://github.com/husseyinkaraoglu-alt/dc-energy-kit"
+
+[project.scripts]
+dcenergy = "dcenergy.cli:main"
+
+[tool.setuptools]
+packages = ["dcenergy"]
