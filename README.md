@@ -22,7 +22,7 @@ Bu araç o boşluğu doldurur: CSV alır, metrikleri hesaplar, eksik veriyi **ta
 ## Hızlı başlangıç
 
 ```bash
-git clone https://github.com/husseyinkaraoglu-alt/dc-energy-kit.git
+git clone https://github.com/huseyin-karaoglu/dc-energy-kit.git
 cd dc-energy-kit
 python3 -m dcenergy demo --out examples/demo_facility.csv --days 59
 python3 -m dcenergy report --input examples/demo_facility.csv --out docs \

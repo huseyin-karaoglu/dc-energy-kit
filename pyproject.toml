@@ -19,7 +19,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/husseyinkaraoglu-alt/dc-energy-kit"
+Homepage = "https://github.com/huseyin-karaoglu/dc-energy-kit"
 
 [project.scripts]
 dcenergy = "dcenergy.cli:main"
