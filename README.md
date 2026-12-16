@@ -94,5 +94,5 @@ senaryoları test edilir. CI: GitHub Actions, Python 3.11–3.13.
 
 MIT — bkz. [LICENSE](LICENSE).
 
-Yazan: **Hüseyin Karaoğlu** · 20+ yıl IT/ICT altyapı, veri merkezi ve kritik tesis; test & devreye alma.
+Yazan: **Hüseyin Karaoğlu** — Kritik Altyapı ve Veri Merkezi Yöneticisi · 20+ yıl BT altyapı; 2018'den beri test ve devreye alma.
 Bu araç, 2025–2026 dönemindeki bağımsız çalışmanın parçası olarak açık kaynak yayımlanmıştır.
