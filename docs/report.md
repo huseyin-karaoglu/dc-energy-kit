@@ -3,14 +3,14 @@
 - Konum: Örnek konum
 - Tesis tipi: colocation
 - Raporlama dönemi: Ocak–Şubat 2026 (59 gün, saatlik)
-- Üretim zamanı: 2026-12-15 15:01 UTC
+- Üretim zamanı: 2026-12-17 17:36 UTC
 - Kurulu IT gücü: 900.0 kW
 
 ## KPI özeti
 
 | Metrik | Değer | Formül |
 |---|---|---|
-| PUE (yıllık) | 1.46 | Σ tesis enerjisi / Σ IT enerjisi |
+| PUE (dönem) | 1.46 | Σ tesis enerjisi / Σ IT enerjisi |
 | PUE (aylık min–maks) | 1.45 – 1.47 | aylık ağırlıklı oran |
 | WUE | 2.00 L/kWh | toplam su (L) / IT enerjisi (kWh) |
 | REF | 0.33 | yenilenebilir enerji / tesis enerjisi |

@@ -61,7 +61,7 @@ def render_markdown(m: Metrics, meta: dict) -> str:
         "",
         "| Metrik | Değer | Formül |",
         "|---|---|---|",
-        f"| PUE (yıllık) | {_fmt(m.pue)} | Σ tesis enerjisi / Σ IT enerjisi |",
+        f"| PUE (dönem) | {_fmt(m.pue)} | Σ tesis enerjisi / Σ IT enerjisi |",
         f"| PUE (aylık min–maks) | {_fmt(m.pue_min)} – {_fmt(m.pue_max)} | aylık ağırlıklı oran |",
         f"| WUE | {_fmt(m.wue, 2, ' L/kWh')} | toplam su (L) / IT enerjisi (kWh) |",
         f"| REF | {_fmt(m.ref)} | yenilenebilir enerji / tesis enerjisi |",
@@ -126,7 +126,7 @@ ul.warn{{background:#1e1a10}}}}
 <h1>{esc(meta.get('name','Veri merkezi'))}</h1>
 <p class="sub">{esc(meta.get('location','n/a'))} · {esc(str(meta.get('type','n/a')))} · dönem: {esc(str(meta.get('period','n/a')))}</p>
 <div class="kpi">
-  <div><b>{_fmt(m.pue)}</b><span>PUE (yıllık)</span></div>
+  <div><b>{_fmt(m.pue)}</b><span>PUE (dönem)</span></div>
   <div><b>{_fmt(m.wue,2)}</b><span>WUE, L/kWh</span></div>
   <div><b>{_fmt(m.ref)}</b><span>REF</span></div>
   <div><b>{_fmt(m.erf)}</b><span>ERF</span></div>

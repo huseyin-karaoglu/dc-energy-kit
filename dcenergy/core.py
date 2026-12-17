@@ -9,6 +9,7 @@ from __future__ import annotations
 import csv
 import json
 import statistics
+import sys
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -101,7 +102,11 @@ def read_csv(path: str | Path, installed_it_kw: float | None = None) -> tuple[li
             )
     if not samples:
         raise ValidationError("veri yok")
+    before = [s.ts for s in samples]
     samples.sort(key=lambda s: s.ts)
+    if before != [s.ts for s in samples]:
+        # Sessiz düzeltme yok: sıralama yapıldıysa kullanıcı görsün.
+        print("uyarı: girdi zaman sırası bozuk; kronolojik sıralandı", file=sys.stderr)
     return samples, installed_it_kw
 
 

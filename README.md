@@ -26,7 +26,8 @@ git clone https://github.com/huseyin-karaoglu/dc-energy-kit.git
 cd dc-energy-kit
 python3 -m dcenergy demo --out examples/demo_facility.csv --days 59
 python3 -m dcenergy report --input examples/demo_facility.csv --out docs \
-    --name "Demo Veri Merkezi" --location "İstanbul" --type colocation
+    --name "Demo Veri Merkezi (sentetik veri)" --location "Örnek konum" --type colocation \
+    --period "Ocak–Şubat 2026 (59 gün, saatlik)"
 ```
 
 Çıktı: `docs/report.md`, `docs/index.html`, `docs/summary.json`.

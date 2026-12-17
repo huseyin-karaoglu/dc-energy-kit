@@ -6,7 +6,7 @@
   "period": "Ocak–Şubat 2026 (59 gün, saatlik)",
   "source": "examples/demo_facility.csv",
   "records": 1416,
-  "generated_at": "2026-12-15 15:01 UTC"
+  "generated_at": "2026-12-17 17:36 UTC"
  },
  "kpi": {
   "pue": 1.461,
