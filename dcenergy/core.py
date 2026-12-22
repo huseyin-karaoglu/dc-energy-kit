@@ -10,12 +10,14 @@ import csv
 import json
 import statistics
 import sys
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 from typing import Iterable, Sequence
 
 REQUIRED = ("timestamp", "it_power_kw", "facility_power_kw")
+COLUMNS = REQUIRED + ("water_liters", "renewable_energy_kwh", "reused_heat_kwh", "installed_it_kw")
 
 
 class ValidationError(ValueError):
@@ -71,17 +73,48 @@ def _num(row: dict, key: str, *, required: bool) -> float | None:
     return val
 
 
-def read_csv(path: str | Path, installed_it_kw: float | None = None) -> tuple[list[Sample], float | None]:
+def _column_sources(headers: list[str], mapping: Mapping[str, str]) -> dict[str, str]:
+    for column, source in mapping.items():
+        if column not in COLUMNS:
+            raise ValidationError(f"eşleme: bilinmeyen şema kolonu {column!r}")
+        if not isinstance(source, str) or not source.strip():
+            raise ValidationError(f"eşleme: {column!r} için boş olmayan bir başlık gerekli")
+        if source not in headers:
+            raise ValidationError(f"eşleme: CSV başlığı bulunamadı: {source!r}")
+
+    sources: dict[str, str] = {}
+    used: set[str] = set()
+    for column in COLUMNS:
+        source = mapping.get(column, column)
+        if source not in headers:
+            continue
+        if source in used or headers.count(source) > 1:
+            raise ValidationError(f"eşleme: CSV başlığı birden fazla kez kullanılıyor: {source!r}")
+        sources[column] = source
+        used.add(source)
+    return sources
+
+
+def read_csv(
+    path: str | Path,
+    installed_it_kw: float | None = None,
+    *,
+    column_map: Mapping[str, str] | None = None,
+) -> tuple[list[Sample], float | None]:
     path = Path(path)
     if not path.exists():
         raise ValidationError(f"dosya yok: {path}")
     samples: list[Sample] = []
     with path.open(newline="", encoding="utf-8") as fh:
         reader = csv.DictReader(fh)
-        missing = [c for c in REQUIRED if c not in (reader.fieldnames or [])]
+        headers = reader.fieldnames or []
+        sources = _column_sources(headers, column_map) if column_map is not None else None
+        missing = [c for c in REQUIRED if c not in (sources if sources is not None else headers)]
         if missing:
             raise ValidationError(f"eksik kolon(lar): {', '.join(missing)}")
         for i, row in enumerate(reader, start=2):
+            if sources is not None:
+                row = {column: row[source] for column, source in sources.items()}
             raw_ts = (row.get("timestamp") or "").strip()
             try:
                 ts = datetime.fromisoformat(raw_ts.replace("Z", "+00:00"))
