@@ -47,6 +47,25 @@ Python 3.10+; harici paket yok.
 
 Eksik opsiyonel kolon `n/a` üretir; **tahmin edilmez**.
 
+CSV başlıkları farklıysa, şema kolonlarını CSV'deki başlıklara eşleyen bir
+`mapping.json` dosyası verilebilir:
+
+```json
+{
+  "timestamp": "Time",
+  "it_power_kw": "IT Load",
+  "facility_power_kw": "Total Load"
+}
+```
+
+```bash
+python3 -m dcenergy report --input export.csv --map mapping.json
+```
+
+Listelenmeyen kolonlar şemadaki adlarıyla okunur. Açıkça eşlenen başlıklar
+CSV'de bulunmalı ve birden fazla kolona eşlenmemelidir. Eşleme yalnızca
+başlıkları değiştirir; veriler tablodaki birimlerde olmalıdır.
+
 ## Hesaplar
 
 | Metrik | Formül | Not |
@@ -86,7 +105,7 @@ senaryoları test edilir. CI: GitHub Actions, Python 3.11–3.13.
 
 ## Yol haritası
 
-- [ ] DCIM CSV varyantları için kolon eşleme (`--map`)
+- [x] DCIM CSV varyantları için kolon eşleme (`--map`)
 - [ ] pPUE / soğutma ayrıştırması
 - [ ] Yıllık EED özet şablonu (ülke bazlı alan seti)
 - [ ] NIS2 olay kaydı ile aynı depoda raporlama
